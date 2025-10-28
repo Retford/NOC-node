@@ -27,8 +27,8 @@ export class SendEmailLogs implements SendLogEmailUseCase {
       return true;
     } catch (error) {
       const log = new LogEntity({
-        message: 'Log email sent',
-        level: LogSeverityLevel.low,
+        message: `${error}`,
+        level: LogSeverityLevel.high,
         origin: 'send-email-logs.ts',
       });
       this.logRepository.saveLogs(log);

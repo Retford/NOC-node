@@ -33,10 +33,8 @@ export class LogEntity {
       message,
       level,
       origin,
-      createdAt,
+      createdAt: new Date(createdAt),
     });
-
-    log.createdAt = new Date(createdAt);
 
     return log;
     // if(message) throw new Error('Message is required')
@@ -49,7 +47,7 @@ export class LogEntity {
       level,
       message,
       origin,
-      createdAt,
+      createdAt: new Date(createdAt),
     });
 
     return log;

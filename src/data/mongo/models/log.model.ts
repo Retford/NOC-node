@@ -4,6 +4,7 @@ const logSchema = new moongose.Schema({
   level: {
     type: String,
     enum: ['low', 'medium', 'high'],
+    default: 'low',
   },
   message: {
     type: String,
@@ -11,7 +12,7 @@ const logSchema = new moongose.Schema({
   },
   origin: { type: String },
   createdAt: {
-    type: String,
+    type: Date,
     default: new Date(),
   },
 });
