@@ -49,7 +49,6 @@ export class FileSystemDatasource implements LogDataSource {
     switch (severityLevel) {
       case LogSeverityLevel.low:
         return this.getLogsFromFile(this.allLogsPath);
-
       case LogSeverityLevel.medium:
         return this.getLogsFromFile(this.mediumLogsPath);
       case LogSeverityLevel.high:

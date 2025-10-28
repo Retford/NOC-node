@@ -21,7 +21,7 @@ export class LogEntity {
     const { level, message, origin, createdAt = new Date() } = options;
     this.message = message;
     this.level = level;
-    this.createdAt = new Date();
+    this.createdAt = createdAt;
     this.origin = origin;
   }
 

@@ -8,7 +8,6 @@ describe('file-system.datasource', () => {
 
   beforeEach(() => {
     fs.rmSync(logPath, { recursive: true, force: true });
-    fs.mkdirSync(logPath, { recursive: true });
   });
 
   test('should create log files if they do not exists', () => {
@@ -102,8 +101,44 @@ describe('file-system.datasource', () => {
     const logsMedium = await logDatasource.getLogs(LogSeverityLevel.medium);
     const logsHigh = await logDatasource.getLogs(LogSeverityLevel.high);
 
-    expect(logsLow).toEqual(expect.arrayContaining([logLow, logMedium, logHigh]));
+    expect(logsLow).toEqual(
+      expect.arrayContaining([logLow, logMedium, logHigh])
+    );
     expect(logsMedium).toEqual(expect.arrayContaining([logMedium]));
     expect(logsHigh).toEqual(expect.arrayContaining([logHigh]));
+  });
+
+  test('should not throw an error if path exists', () => {
+    new FileSystemDatasource();
+    new FileSystemDatasource();
+
+    expect(true).toBeTruthy();
+  });
+
+  test('should return empty array when file is empty', async () => {
+    const logDatasource = new FileSystemDatasource();
+    const logsLow = await logDatasource.getLogs(LogSeverityLevel.low);
+    const logsMedium = await logDatasource.getLogs(LogSeverityLevel.medium);
+    const logsHigh = await logDatasource.getLogs(LogSeverityLevel.high);
+
+    expect(logsLow.length).toBe(0);
+    expect(logsMedium.length).toBe(0);
+    expect(logsHigh.length).toBe(0);
+    expect(logsLow).toBeInstanceOf(Object);
+    expect(logsMedium).toBeInstanceOf(Object);
+    expect(logsHigh).toBeInstanceOf(Object);
+  });
+
+  test('should throw an error if severity level is not defined', async () => {
+    const logDatasource = new FileSystemDatasource();
+    const customSeverityLevel = 'SUPER_MEGA_HIGH' as LogSeverityLevel;
+
+    try {
+      await logDatasource.getLogs(customSeverityLevel);
+      expect(true).toBeFalsy();
+    } catch (error) {
+      const errorString = `${error}`;
+      expect(errorString).toContain(`${customSeverityLevel} not implemented`);
+    }
   });
 });
